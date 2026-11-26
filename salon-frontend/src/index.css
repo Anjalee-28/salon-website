@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ink text-white font-sans antialiased;
+  margin: 0;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes revealUp {
+  from {
+    transform: translateY(110%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes ring {
+  0% {
+    transform: scale(.6);
+    opacity: .9;
+  }
+
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes shine {
+  from {
+    background-position: -200% 0;
+  }
+
+  to {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.fade-up {
+  opacity: 0;
+  animation: fadeUp .9s cubic-bezier(.2, .7, .2, 1) forwards;
+}
+
+.reveal {
+  overflow: hidden;
+  padding-bottom: .12em;
+}
+
+.reveal>span {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: revealUp 1s cubic-bezier(.2, .8, .2, 1) forwards;
+}
+
+.kenburns {
+  animation: kenburns 20s ease-in-out infinite alternate;
+}
+
+.ring {
+  animation: ring 2.4s ease-out infinite;
+}
+
+.panel-in {
+  animation: panelIn .6s ease forwards;
+}
+
+.progress {
+  transform-origin: left;
+  animation: progress 4s linear forwards;
+}
+
+.marquee {
+  animation: marquee 30s linear infinite;
+}
+
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.gold-shine {
+  background: linear-gradient(110deg, #c9a96e 30%, #f6e7c1 50%, #c9a96e 70%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@keyframes twinkle {
+
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(90deg);
+  }
+}
+
+@keyframes sweep {
+  0% {
+    transform: translateX(-150%) skewX(-20deg);
+  }
+
+  60%,
+  100% {
+    transform: translateX(450%) skewX(-20deg);
+  }
+}
+
+@keyframes imgReveal {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.twinkle {
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+.sweep {
+  animation: sweep 7s ease-in-out infinite;
+}
+
+.img-reveal {
+  animation: imgReveal 1.8s cubic-bezier(.2, .8, .2, 1) forwards;
+}
+
+/* Scroll reveal */
+.rv {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 1s cubic-bezier(.2, .8, .2, 1), transform 1s cubic-bezier(.2, .8, .2, 1);
+}
+
+.rv.in {
+  opacity: 1;
+  transform: none;
+}

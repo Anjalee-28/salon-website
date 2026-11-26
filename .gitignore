@@ -1,0 +1,7 @@
+node_modules
+.env
+.env.local
+dist
+salon.db
+salon.db-shm
+salon.db-wal
